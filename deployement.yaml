@@ -1,0 +1,19 @@
+apiVersion: apps/v1          # les Deployment vivent dans le groupe "apps"
+kind: Deployment
+metadata:
+  name: it-tools             # le nom de TON deployment
+spec:
+  replicas: 2                # combien de pods identiques tu veux
+  selector:
+    matchLabels:
+      app: it-tools          # "je gère les pods qui portent ce label"
+  template:                  # le MODÈLE de pod à créer
+    metadata:
+      labels:
+        app: it-tools        # le label COLLÉ sur chaque pod créé
+    spec:
+      containers:
+        - name: it-tools
+          image: corentinth/it-tools   # l'image à tirer (à vérifier sur Docker Hub)
+          ports:
+            - containerPort: 80         # le port sur lequel l'appli écoute

@@ -1,0 +1,10 @@
+apiVersion: v1               # les Service sont dans l'API "core", juste v1
+kind: Service
+metadata:
+  name: it-tools
+spec:
+  selector:
+    app: it-tools            # "j'envoie le trafic vers les pods QUI ONT ce label"
+  ports:
+    - port: 80               # le port du Service lui-même
+      targetPort: 80         # le port du conteneur vers lequel rediriger
